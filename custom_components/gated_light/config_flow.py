@@ -145,13 +145,7 @@ class GatedLightConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
-        """Einstieg: direkt manuell."""
-        return await self.async_step_manual()
-
-    async def async_step_manual(
-        self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
-        """Relais und Lampe(n) von Hand auswaehlen (SPEC.md Abschnitt 3, Schritt 1)."""
+        """Relais und Lampe(n) auswaehlen (SPEC.md Abschnitt 3, Schritt 1)."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -168,7 +162,7 @@ class GatedLightConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return self._async_finish(user_input, advanced_options=advanced)
 
         return self.async_show_form(
-            step_id="manual", data_schema=_full_schema(), errors=errors
+            step_id="user", data_schema=_full_schema(), errors=errors
         )
 
     def _async_finish(

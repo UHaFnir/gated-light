@@ -76,7 +76,7 @@ async def test_user_step_goes_straight_to_manual(hass):
     )
 
     assert result["type"] == data_entry_flow.FlowResultType.FORM
-    assert result["step_id"] == "manual"
+    assert result["step_id"] == "user"
 
 
 async def test_same_entity_shows_error(hass):

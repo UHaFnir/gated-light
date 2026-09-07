@@ -1,7 +1,7 @@
 {
   "config": {
     "step": {
-      "manual": {
+      "user": {
         "title": "Gated Light einrichten",
         "description": "Relais und Lampe(n) auswählen. Ein Relais kann mehrere Lampen gleichzeitig schalten.",
         "data": {

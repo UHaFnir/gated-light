@@ -1,7 +1,7 @@
 {
   "config": {
     "step": {
-      "manual": {
+      "user": {
         "title": "Set up Gated Light",
         "description": "Select the relay and the lamp(s). A relay can switch several lamps at once.",
         "data": {
