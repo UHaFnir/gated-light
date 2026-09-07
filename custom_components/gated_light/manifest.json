@@ -1,0 +1,12 @@
+{
+  "domain": "gated_light",
+  "name": "Gated Light",
+  "version": "0.5.0",
+  "integration_type": "helper",
+  "config_flow": true,
+  "iot_class": "local_push",
+  "codeowners": ["@UHaFnir"],
+  "requirements": [],
+  "documentation": "https://github.com/UHaFnir/gated-light",
+  "issue_tracker": "https://github.com/UHaFnir/gated-light/issues"
+}

@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "discovery": {
+        "title": "Gated Light einrichten",
+        "description": "Passendes Relais/Lampe-Paar gefunden — übernehmen oder manuell auswählen.",
+        "data": {
+          "candidate": "Vorschlag"
+        }
+      },
+      "manual": {
+        "title": "Gated Light einrichten",
+        "description": "Relais und Lampe(n) auswählen. Ein Relais kann mehrere Lampen gleichzeitig schalten.",
+        "data": {
+          "name": "Name",
+          "relay_entity_id": "Relais",
+          "lamp_entity_ids": "Lampe(n)",
+          "ensure_light_on": "Licht einschalten, wenn die Lampe aus bleibt",
+          "show_lamps": "Lampen im Steuerungs-Dialog zeigen",
+          "show_relay": "Relais im Steuerungs-Dialog zeigen",
+          "advanced": "Erweiterte Einstellungen"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Erweiterte Einstellungen",
+            "data": {
+              "gesture_enabled": "Erkennung von 2x Ein-Schalten aktiv",
+              "gesture_window": "Fensterlänge",
+              "button_event_entity_id": "Geräte-Event-Entity (optional)",
+              "double_press_full_brightness": "2x Ein-Schalten schaltet auf volle Helligkeit"
+            },
+            "data_description": {
+              "button_event_entity_id": "Nutzt Tastendrücke, die das Gerät selbst als Ereignis meldet (z.B. Shellys Input-Button), statt sie aus dem Relais-Zustand abzuleiten. Achtung: die Zählweise kann vom Gerät abweichen — ein Relais im Taster-Modus zählt '2x Ein-Schalten' u.U. als 3-fach-Klick. Nur aktivieren, wenn du die Zählweise deines Geräts kennst; ansonsten die eigene Erkennung (leer lassen) verwenden.",
+              "double_press_full_brightness": "2x hintereinander einschalten schaltet die Lampe auf volle Helligkeit — als bewusste Geste am Netzschalter. Aus: die zweite Presse verhält sich wie die erste."
+            }
+          }
+        },
+        "data_description": {
+          "show_lamps": "Zeigt die echten Lampen als Mitglieder unter dem Dimmer — genau wie bei einer Gruppe. Legt keine zusätzlichen Entities an.",
+          "show_relay": "Zeigt das echte Relais als Mitglied unter dem Dimmer. Legt keine zusätzliche Entity an. Wirkt nur, wenn die Relais-Entity in Home Assistant nicht ausgeblendet ist.",
+          "ensure_light_on": "Bleibt die Lampe nach dem Einschalten des Relais aus, wird sie eingeschaltet — ohne Parameter, über Helligkeit und Farbe entscheidet die Lampe selbst. Deckt den Fall ab, dass jemand den Netzschalter drückt und es trotzdem dunkel bleibt. Kommt die Lampe von selbst an hoch, wird sie nicht angefasst: ihr eingestelltes Startverhalten gilt. Abschalten, wenn du das Startverhalten komplett selbst steuern willst."
+        }
+      },
+      "confirm": {
+        "title": "Hinweis zur Lampe",
+        "description": "{result}"
+      }
+    },
+    "error": {
+      "same_entity": "Relais und Lampe(n) müssen unterschiedliche Entities sein."
+    }
+  },
+  "options": {
+    "error": {
+      "same_entity": "Relais und Lampe(n) müssen unterschiedliche Entities sein."
+    },
+    "step": {
+      "init": {
+        "title": "Gated Light konfigurieren",
+        "description": "Relais und Lampe(n) tauschen oder ergänzen, Anzeige-Optionen und Erweiterte Einstellungen anpassen.",
+        "data": {
+          "name": "Name",
+          "relay_entity_id": "Relais",
+          "lamp_entity_ids": "Lampe(n)",
+          "ensure_light_on": "Licht einschalten, wenn die Lampe aus bleibt",
+          "show_lamps": "Lampen im Steuerungs-Dialog zeigen",
+          "show_relay": "Relais im Steuerungs-Dialog zeigen",
+          "advanced": "Erweiterte Einstellungen"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Erweiterte Einstellungen",
+            "data": {
+              "gesture_enabled": "Erkennung von 2x Ein-Schalten aktiv",
+              "gesture_window": "Fensterlänge",
+              "button_event_entity_id": "Geräte-Event-Entity (optional)",
+              "double_press_full_brightness": "2x Ein-Schalten schaltet auf volle Helligkeit"
+            },
+            "data_description": {
+              "button_event_entity_id": "Nutzt Tastendrücke, die das Gerät selbst als Ereignis meldet (z.B. Shellys Input-Button), statt sie aus dem Relais-Zustand abzuleiten. Achtung: die Zählweise kann vom Gerät abweichen — ein Relais im Taster-Modus zählt '2x Ein-Schalten' u.U. als 3-fach-Klick. Nur aktivieren, wenn du die Zählweise deines Geräts kennst; ansonsten die eigene Erkennung (leer lassen) verwenden.",
+              "double_press_full_brightness": "2x hintereinander einschalten schaltet die Lampe auf volle Helligkeit — als bewusste Geste am Netzschalter. Aus: die zweite Presse verhält sich wie die erste."
+            }
+          }
+        },
+        "data_description": {
+          "show_lamps": "Zeigt die echten Lampen als Mitglieder unter dem Dimmer — genau wie bei einer Gruppe. Legt keine zusätzlichen Entities an.",
+          "show_relay": "Zeigt das echte Relais als Mitglied unter dem Dimmer. Legt keine zusätzliche Entity an. Wirkt nur, wenn die Relais-Entity in Home Assistant nicht ausgeblendet ist.",
+          "ensure_light_on": "Bleibt die Lampe nach dem Einschalten des Relais aus, wird sie eingeschaltet — ohne Parameter, über Helligkeit und Farbe entscheidet die Lampe selbst. Deckt den Fall ab, dass jemand den Netzschalter drückt und es trotzdem dunkel bleibt. Kommt die Lampe von selbst an hoch, wird sie nicht angefasst: ihr eingestelltes Startverhalten gilt. Abschalten, wenn du das Startverhalten komplett selbst steuern willst."
+        }
+      },
+      "confirm": {
+        "title": "Hinweis zur Lampe",
+        "description": "{result}"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "power_on_gesture": {
+        "name": "Erkennung von 2x Ein-Schalten",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Einfach",
+              "double_press": "Zweifach",
+              "long_press": "Lang gedrückt",
+              "virtual_press": "Virtuell einfach",
+              "virtual_double_press": "Virtuell zweifach"
+            }
+          }
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "press": "Wurde eingeschaltet",
+      "double_press": "Wurde 2x hintereinander eingeschaltet",
+      "long_press": "Wurde lang gedrückt",
+      "virtual_press": "Wurde über Home Assistant eingeschaltet",
+      "virtual_double_press": "Wurde über Home Assistant 2x hintereinander eingeschaltet"
+    }
+  }
+}

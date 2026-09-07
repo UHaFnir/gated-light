@@ -1,0 +1,124 @@
+{
+  "config": {
+    "step": {
+      "discovery": {
+        "title": "Set up Gated Light",
+        "description": "Found a matching relay/lamp pair — use it or pick manually.",
+        "data": {
+          "candidate": "Suggestion"
+        }
+      },
+      "manual": {
+        "title": "Set up Gated Light",
+        "description": "Select the relay and the lamp(s). A relay can switch several lamps at once.",
+        "data": {
+          "name": "Name",
+          "relay_entity_id": "Relay",
+          "lamp_entity_ids": "Lamp(s)",
+          "ensure_light_on": "Turn the light on if the lamp stays off",
+          "show_lamps": "Show lamps in the control dialog",
+          "show_relay": "Show relay in the control dialog",
+          "advanced": "Advanced settings"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced settings",
+            "data": {
+              "gesture_enabled": "Double power-on detection enabled",
+              "gesture_window": "Window length",
+              "button_event_entity_id": "Device event entity (optional)",
+              "double_press_full_brightness": "Switching on twice goes to full brightness"
+            },
+            "data_description": {
+              "button_event_entity_id": "Use button presses the device itself reports as an event (e.g. Shelly's input button) instead of deriving them from the relay state. Careful: the counting can differ from the relay's — a relay in button mode may count '2x power-on' as a triple click. Only enable this if you know your device's counting; otherwise leave empty to use the built-in detection.",
+              "double_press_full_brightness": "Switching on twice in a row takes the lamp to full brightness — a deliberate gesture at the power switch. Off: the second press behaves like the first."
+            }
+          }
+        },
+        "data_description": {
+          "show_lamps": "Shows the real lamps as members below the dimmer — just like a group. Does not create any extra entities.",
+          "show_relay": "Shows the real relay as a member below the dimmer. Does not create an extra entity. Only has an effect while the relay entity is not hidden in Home Assistant.",
+          "ensure_light_on": "If the lamp stays off after the relay is switched on, turn it on — without any parameters, the bulb decides brightness and color. Covers the case where someone flips the power switch and the room stays dark. A lamp that comes up on by itself is left alone: its configured power-on behavior wins. Turn this off if you want to control power-on behavior entirely yourself."
+        }
+      },
+      "confirm": {
+        "title": "Note about the lamp",
+        "description": "{result}"
+      }
+    },
+    "error": {
+      "same_entity": "Relay and lamp(s) must be different entities."
+    }
+  },
+  "options": {
+    "error": {
+      "same_entity": "Relay and lamp(s) must be different entities."
+    },
+    "step": {
+      "init": {
+        "title": "Configure Gated Light",
+        "description": "Swap or add relay/lamps, adjust display options and advanced settings.",
+        "data": {
+          "name": "Name",
+          "relay_entity_id": "Relay",
+          "lamp_entity_ids": "Lamp(s)",
+          "ensure_light_on": "Turn the light on if the lamp stays off",
+          "show_lamps": "Show lamps in the control dialog",
+          "show_relay": "Show relay in the control dialog",
+          "advanced": "Advanced settings"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced settings",
+            "data": {
+              "gesture_enabled": "Double power-on detection enabled",
+              "gesture_window": "Window length",
+              "button_event_entity_id": "Device event entity (optional)",
+              "double_press_full_brightness": "Switching on twice goes to full brightness"
+            },
+            "data_description": {
+              "button_event_entity_id": "Use button presses the device itself reports as an event (e.g. Shelly's input button) instead of deriving them from the relay state. Careful: the counting can differ from the relay's — a relay in button mode may count '2x power-on' as a triple click. Only enable this if you know your device's counting; otherwise leave empty to use the built-in detection.",
+              "double_press_full_brightness": "Switching on twice in a row takes the lamp to full brightness — a deliberate gesture at the power switch. Off: the second press behaves like the first."
+            }
+          }
+        },
+        "data_description": {
+          "show_lamps": "Shows the real lamps as members below the dimmer — just like a group. Does not create any extra entities.",
+          "show_relay": "Shows the real relay as a member below the dimmer. Does not create an extra entity. Only has an effect while the relay entity is not hidden in Home Assistant.",
+          "ensure_light_on": "If the lamp stays off after the relay is switched on, turn it on — without any parameters, the bulb decides brightness and color. Covers the case where someone flips the power switch and the room stays dark. A lamp that comes up on by itself is left alone: its configured power-on behavior wins. Turn this off if you want to control power-on behavior entirely yourself."
+        }
+      },
+      "confirm": {
+        "title": "Note about the lamp",
+        "description": "{result}"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "power_on_gesture": {
+        "name": "Double power-on detection",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Single",
+              "double_press": "Double",
+              "long_press": "Long press",
+              "virtual_press": "Virtual single",
+              "virtual_double_press": "Virtual double"
+            }
+          }
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "press": "Was switched on",
+      "double_press": "Was switched on twice in a row",
+      "long_press": "Was long-pressed",
+      "virtual_press": "Was switched on via Home Assistant",
+      "virtual_double_press": "Was switched on twice in a row via Home Assistant"
+    }
+  }
+}
