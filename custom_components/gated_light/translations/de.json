@@ -1,13 +1,6 @@
 {
   "config": {
     "step": {
-      "discovery": {
-        "title": "Gated Light einrichten",
-        "description": "Passendes Relais/Lampe-Paar gefunden — übernehmen oder manuell auswählen.",
-        "data": {
-          "candidate": "Vorschlag"
-        }
-      },
       "manual": {
         "title": "Gated Light einrichten",
         "description": "Relais und Lampe(n) auswählen. Ein Relais kann mehrere Lampen gleichzeitig schalten.",

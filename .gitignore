@@ -13,3 +13,4 @@ venv/
 # Interne Notizen/Anweisungen, nicht fuer die Veroeffentlichung
 CLAUDE.md
 docs/NOTES.md
+docs/SPEC.md

@@ -1,13 +1,6 @@
 {
   "config": {
     "step": {
-      "discovery": {
-        "title": "Set up Gated Light",
-        "description": "Found a matching relay/lamp pair — use it or pick manually.",
-        "data": {
-          "candidate": "Suggestion"
-        }
-      },
       "manual": {
         "title": "Set up Gated Light",
         "description": "Select the relay and the lamp(s). A relay can switch several lamps at once.",

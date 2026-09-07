@@ -43,13 +43,7 @@ from .const import (
     DEFAULT_GESTURE_WINDOW,
     DOMAIN,
 )
-from .discovery import (  # noqa: F401 -- Phase 4, aktuell nicht verdrahtet (zu langsam/zu wenig Treffer)
-    DiscoveryCandidate,
-    async_suggest_pairs,
-)
 from .profiles import get_profile_for_entity
-
-_MANUAL_CHOICE = "__manual__"
 
 
 def _advanced_settings_schema() -> vol.Schema:
@@ -141,7 +135,6 @@ class GatedLightConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._show_relay = False
         self._ensure_light_on = DEFAULT_ENSURE_LIGHT_ON
         self._warning = ""
-        self._candidates: list[DiscoveryCandidate] = []
 
     @staticmethod
     def async_get_options_flow(
@@ -152,68 +145,8 @@ class GatedLightConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
-        """Einstieg: direkt manuell.
-
-        Discovery (SPEC.md Abschnitt 7, Phase 4) ist testweise deaktiviert --
-        in der Praxis zu langsam und zu wenig Treffer. Code bleibt drin
-        (async_step_discovery unten, discovery.py), nur der Aufruf hier fehlt.
-        """
+        """Einstieg: direkt manuell."""
         return await self.async_step_manual()
-
-    async def async_step_discovery(
-        self, user_input: dict[str, Any] | None = None
-    ) -> config_entries.ConfigFlowResult:
-        """Vorschlaege aus discovery.py anzeigen -- Nutzer bestaetigt oder waehlt manuell."""
-        options_by_key = {self._candidate_key(c): c for c in self._candidates}
-
-        if user_input is not None:
-            choice = user_input["candidate"]
-            if choice == _MANUAL_CHOICE:
-                return await self.async_step_manual()
-            candidate = options_by_key[choice]
-            return self._async_finish(
-                {
-                    CONF_NAME: f"Gated Light ({candidate.lamp_entity_id})",
-                    CONF_RELAY_ENTITY: candidate.relay_entity_id,
-                    CONF_LAMP_ENTITIES: [candidate.lamp_entity_id],
-                },
-                advanced_options={},
-            )
-
-        schema = vol.Schema(
-            {
-                vol.Required("candidate"): selector.SelectSelector(
-                    selector.SelectSelectorConfig(
-                        options=[
-                            selector.SelectOptionDict(
-                                value=key, label=self._candidate_label(c)
-                            )
-                            for key, c in options_by_key.items()
-                        ]
-                        + [
-                            selector.SelectOptionDict(
-                                value=_MANUAL_CHOICE, label="Manuell auswaehlen"
-                            )
-                        ]
-                    )
-                )
-            }
-        )
-        return self.async_show_form(step_id="discovery", data_schema=schema)
-
-    @staticmethod
-    def _candidate_key(candidate: DiscoveryCandidate) -> str:
-        return f"{candidate.relay_entity_id}|{candidate.lamp_entity_id}"
-
-    @staticmethod
-    def _candidate_label(candidate: DiscoveryCandidate) -> str:
-        parts = [f"{candidate.relay_entity_id} + {candidate.lamp_entity_id}"]
-        if candidate.area_name:
-            parts.append(f"Area: {candidate.area_name}")
-        if candidate.correlation_score is not None:
-            parts.append(f"Korrelation: {candidate.correlation_score:.0%}")
-        parts.append(f"Score: {candidate.score:.0%}")
-        return " — ".join(parts)
 
     async def async_step_manual(
         self, user_input: dict[str, Any] | None = None

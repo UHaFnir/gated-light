@@ -70,8 +70,7 @@ async def _start_flow(hass, **kwargs):
     )
 
 
-async def test_user_step_skips_discovery_and_goes_straight_to_manual(hass):
-    """Discovery ist testweise deaktiviert (zu langsam/zu wenig Treffer)."""
+async def test_user_step_goes_straight_to_manual(hass):
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
