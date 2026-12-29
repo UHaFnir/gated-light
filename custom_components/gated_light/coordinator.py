@@ -240,8 +240,22 @@ class GatedLightCoordinator:
     def _cache_lamp_attrs(self, state: State) -> None:
         for attr in _PASSTHROUGH_ATTRS:
             value = state.attributes.get(attr)
-            if value is not None:
+            if value is not None or self._is_no_effect(state, attr):
                 self._last_known_attrs[attr] = value
+
+    @staticmethod
+    def _is_no_effect(state: State, name: str) -> bool:
+        """True, wenn die Lampe ausdruecklich meldet, dass kein Effekt laeuft.
+
+        Bei eingeschalteter Lampe ist `effect: None` eine Aussage, keine
+        Luecke -- ein Rueckfall auf den letzten Effekt waere falsch.
+        """
+        return (
+            name == "effect"
+            and state.state == "on"
+            and name in state.attributes
+            and state.attributes[name] is None
+        )
 
     @callback
     def async_restore_lamp_attrs(self, attributes: Mapping[str, Any]) -> None:
@@ -457,11 +471,14 @@ class GatedLightCoordinator:
            `async_restore_lamp_attrs`). Nur fuer die dynamischen Werte
            (Helligkeit, Farbe, Effekt) relevant -- die stehen bei
            ausgeschalteter oder fehlender Lampe nirgends sonst.
+
+        Ausnahme: meldet eine eingeschaltete Lampe `effect: None`, gilt das
+        ohne Rueckfall (siehe `_is_no_effect`).
         """
         lamp_state = self.lamp_state
         if lamp_state is not None and name in lamp_state.attributes:
             value = lamp_state.attributes[name]
-            if value is not None:
+            if value is not None or self._is_no_effect(lamp_state, name):
                 return value
         if (value := self._registry_attribute(name)) is not None:
             return value

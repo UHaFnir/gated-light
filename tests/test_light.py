@@ -433,3 +433,58 @@ async def test_onoff_only_when_nothing_knows_better(hass):
 
     state = hass.states.get(_gated_light_entity_id(hass, entry))
     assert state.attributes["supported_color_modes"] == ["onoff"]
+
+
+# -- Effekt endet, sobald die Lampe keinen mehr meldet -------------------------
+
+
+async def test_effect_clears_when_lamp_reports_none(hass):
+    """Regression: nach Effekt -> Farbe blieb der alte Effekt stehen."""
+    caps = {**_WIZ_CAPABILITIES, "supported_features": 4}
+    hass.states.async_set(RELAY, "on")
+    hass.states.async_set(LAMP, "on", {**caps, "color_mode": "rgbw", "effect": "Cozy"})
+    await hass.async_block_till_done()
+
+    entry = await _setup_entry(hass)
+    entity_id = _gated_light_entity_id(hass, entry)
+    assert hass.states.get(entity_id).attributes["effect"] == "Cozy"
+
+    # Zweites Event mit Effekt, damit er sicher auch im Cache liegt.
+    hass.states.async_set(LAMP, "on", {**caps, "color_mode": "rgbw", "effect": "Ocean"})
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).attributes["effect"] == "Ocean"
+
+    hass.states.async_set(
+        LAMP,
+        "on",
+        {**caps, "color_mode": "rgbw", "rgbw_color": (255, 0, 0, 0), "effect": None},
+    )
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.attributes["effect"] is None
+    assert state.attributes["effect_list"] == ["Cozy", "Ocean"]
+
+    # Lampe weg, Relais an: der alte Effekt darf nicht aus dem Cache auftauchen.
+    hass.states.async_set(LAMP, "unavailable", caps)
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.state == "on"
+    assert state.attributes["effect"] is None
+    assert state.attributes["effect_list"] == ["Cozy", "Ocean"]
+
+
+async def test_running_effect_survives_unavailable_lamp(hass):
+    """Der Rueckfall auf den letzten Effekt bleibt fuer eine fehlende Lampe."""
+    caps = {**_WIZ_CAPABILITIES, "supported_features": 4}
+    hass.states.async_set(RELAY, "on")
+    hass.states.async_set(LAMP, "on", caps)
+    await hass.async_block_till_done()
+    entry = await _setup_entry(hass)
+
+    hass.states.async_set(LAMP, "on", {**caps, "color_mode": "rgbw", "effect": "Cozy"})
+    await hass.async_block_till_done()
+    hass.states.async_set(LAMP, "unavailable", caps)
+    await hass.async_block_till_done()
+
+    state = hass.states.get(_gated_light_entity_id(hass, entry))
+    assert state.attributes["effect"] == "Cozy"
