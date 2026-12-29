@@ -4,7 +4,7 @@ LightEntity-Wrapper: Relais + Lampe(n) -> eine Entity. Siehe SPEC.md Abschnitt 2
 (Verhaltensmodell) und Phase 1. Optional (CONF_SHOW_LAMPS / CONF_SHOW_RELAY)
 meldet die Entity die echten Lampen bzw. das echte Relais als Gruppenmitglieder,
 die das Frontend im Steuerungs-Dialog unter dem Dimmer anzeigt -- ohne dafuer
-zusaetzliche Entities anzulegen (siehe group.py).
+zusaetzliche Entities anzulegen (siehe member_group.py).
 
 Die Entity ist die *einzige* sichtbare Entity des Geraets und bleibt deshalb
 bewusst immer dieselbe: sie wird nicht unavailable, nur weil die Lampe stromlos
@@ -27,8 +27,8 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from .const import CONF_SHOW_LAMPS, CONF_SHOW_RELAY, DOMAIN
 from .coordinator import GatedLightCoordinator
 from .device import build_device_info
-from .group import MemberGroup
 from .light_passthrough import ColorPassthroughMixin
+from .member_group import MemberGroup
 
 
 async def async_setup_entry(

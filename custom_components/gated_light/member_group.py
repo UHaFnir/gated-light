@@ -18,6 +18,10 @@ aus demselben Grund kein `Group`-Objekt. Die Expansion prueft ausdruecklich auf
 `Group`-Subklasse davon nicht betroffen -- der `group_entities`-Capability, den
 das Frontend liest, wird trotzdem geschrieben (`helpers/entity.py`, Zweig
 `if self.__group is not None`).
+
+Die Datei darf nicht `group.py` heissen: Das ist ein reservierter Plattformname,
+HAs `group`-Integration laedt sie dann beim Start und sucht darin
+`async_describe_on_off_states` (Fehler im Log).
 """
 
 from __future__ import annotations

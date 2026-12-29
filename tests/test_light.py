@@ -234,7 +234,7 @@ async def test_turn_on_reaches_own_entity_despite_group_members(hass):
     `helpers/group.py::expand_entity_ids` ersetzt GenericGroup-Entities bei
     jedem Entity-Service-Call durch ihre Mitglieder -- `light.turn_on` ginge
     dann direkt an Relais und Lampe und der Relais-vor-Lampe-Ablauf waere
-    umgangen. Deshalb nutzt group.py eine eigene `Group`-Subklasse. Der Test
+    umgangen. Deshalb nutzt member_group.py eine eigene `Group`-Subklasse. Der Test
     haelt das fest: nur wenn unsere Entity den Aufruf selbst bekommt, setzt der
     Coordinator den Relais-Befehl ab.
     """

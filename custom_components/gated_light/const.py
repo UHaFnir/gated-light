@@ -42,7 +42,7 @@ CONF_BUTTON_EVENT_ENTITY = "button_event_entity_id"
 
 # Gruppenansicht (SPEC.md Abschnitt 5b): Lampen/Relais als Mitgliederliste an
 # der kombinierten Entity einblenden -- das Frontend zeigt sie dann im
-# Steuerungs-Dialog unter dem Dimmer, wie bei HA-Gruppen. Siehe group.py.
+# Steuerungs-Dialog unter dem Dimmer, wie bei HA-Gruppen. Siehe member_group.py.
 # Voraussetzung: die Mitglieder duerfen im Entity-Registry nicht versteckt
 # sein, sonst filtert das Frontend sie weg (docs/NOTES.md).
 CONF_SHOW_RELAY = "show_relay"
